@@ -1,0 +1,55 @@
+{% extends "./base.html" %}
+{% load static %}
+{% block title %}
+    ELIMINAR PASAJERO
+{% endblock %}
+
+{% block body %}
+<center>
+    <article>
+        <p class="animate__animated animate__pulse animate__infinite"
+                    style="font-family: 'Comic Sans MS', sans-serif; font-size: 50px; ">SITU</p><br>
+    </article>        
+</center>
+
+<div class="card">
+    <div class="card-header bg-danger text-white">
+        <h3>Confirmar Eliminación de Pasajero</h3>
+    </div>
+    <div class="card-body">
+        <div class="alert alert-warning" role="alert">
+            Está seguro que desea eliminar el siguiente pasajero? Esta acción no se puede deshacer.
+        </div>
+        
+        <div class="row">
+            <div class="col-md-6">
+                <p><strong>Cédula:</strong> {{pasajero.cedula}}</p>
+                <p><strong>Nombre:</strong> {{pasajero.nombre}}</p>
+                <p><strong>Apellido:</strong> {{pasajero.apellido}}</p>
+                <p><strong>Email:</strong> {{pasajero.email}}</p>
+            </div>
+            <div class="col-md-6">
+                {% if pasajero.imagen %}
+                    <img src="{{pasajero.imagen.url}}" alt="Imagen de {{pasajero.nombre}}" class="img-fluid" style="max-width: 200px; border-radius: 8px;">
+                {% else %}
+                    <p class="text-muted">Sin imagen</p>
+                {% endif %}
+            </div>
+        </div>
+        
+        <hr>
+        
+        <div class="mt-4">
+            <form method="POST" style="display: inline;">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger btn-lg">
+                    <i class="fas fa-trash"></i> Sí, Eliminar Pasajero
+                </button>
+            </form>
+            <a href="{% url 'pasajeros' %}" class="btn btn-secondary btn-lg">
+                <i class="fas fa-times"></i> Cancelar
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock body %}
